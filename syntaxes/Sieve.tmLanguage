@@ -53,6 +53,33 @@
 			<string>keyword.operator.sieve</string>
 		</dict>
 		<dict>
+			<key>begin</key>
+			<string>\[</string>
+			<key>end</key>
+			<string>\]</string>
+			<key>name</key>
+			<string>meta.string-list.sieve</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>match</key>
+					<string>,(?=\s*\])</string>
+					<key>name</key>
+					<string>invalid.illegal.sieve</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>(?&lt;=")\s+(?=")</string>
+					<key>name</key>
+					<string>invalid.illegal.sieve</string>
+				</dict>
+				<dict>
+					<key>include</key>
+					<string>$base</string>
+				</dict>
+			</array>
+		</dict>
+		<dict>
 			<key>match</key>
 			<string>(\d[K|M|G]?)</string>
 			<key>name</key>
