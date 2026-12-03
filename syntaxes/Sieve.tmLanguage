@@ -56,7 +56,7 @@
 			<key>begin</key>
 			<string>\[</string>
 			<key>end</key>
-			<string>\]</string>
+			<string>(?&lt;=\])|\]</string>
 			<key>name</key>
 			<string>meta.string-list.sieve</string>
 			<key>patterns</key>
@@ -65,11 +65,17 @@
 					<key>begin</key>
 					<string>(?&lt;=")\s*$</string>
 					<key>end</key>
-					<string>,|(?=\])</string>
+					<string>(?=,|\])</string>
 					<key>name</key>
 					<string>meta.string-list.separator.sieve</string>
 					<key>patterns</key>
 					<array>
+						<dict>
+							<key>match</key>
+							<string>[ \t]+(?=")</string>
+							<key>name</key>
+							<string>invalid.illegal.sieve</string>
+						</dict>
 						<dict>
 							<key>begin</key>
 							<string>(["])</string>
@@ -104,9 +110,46 @@
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>,(?=\s*\])</string>
+					<string>,[ \t]*(?=\])</string>
 					<key>name</key>
 					<string>invalid.illegal.sieve</string>
+				</dict>
+				<dict>
+					<key>begin</key>
+					<string>,</string>
+					<key>end</key>
+					<string>(\])|(?=[^\s/#\]])|(?=/[^*])</string>
+					<key>endCaptures</key>
+					<dict>
+						<key>1</key>
+						<dict>
+							<key>name</key>
+							<string>invalid.illegal.sieve</string>
+						</dict>
+					</dict>
+					<key>patterns</key>
+					<array>
+						<dict>
+							<key>match</key>
+							<string>[ \t]+(?=\])</string>
+							<key>name</key>
+							<string>invalid.illegal.sieve</string>
+						</dict>
+						<dict>
+							<key>match</key>
+							<string>\#.*</string>
+							<key>name</key>
+							<string>comment.line.hash.sieve</string>
+						</dict>
+						<dict>
+							<key>begin</key>
+							<string>/\*</string>
+							<key>end</key>
+							<string>\*/</string>
+							<key>name</key>
+							<string>comment.block.sieve</string>
+						</dict>
+					</array>
 				</dict>
 				<dict>
 					<key>match</key>

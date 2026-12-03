@@ -21,9 +21,8 @@
                 "textMateRules": [{
                     "scope": "invalid.illegal.sieve",
                     "settings": {
-                        "foreground": "#ffffff",
-                        "background": "#f44747",
-                        "fontStyle": "bold underline"
+                        "foreground": "#ff2222",
+                        "fontStyle": "underline bold"
                     }
                 }]
             }

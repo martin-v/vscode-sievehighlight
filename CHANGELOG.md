@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Highlight malformed string-list separators, including missing and trailing commas, in red with an underline. Missing separators are also detected when strings are on separate lines.
+- Highlight missing string-list commas and trailing commas, including across lines.
 
 ## 1.0.8 - 13/09/2025
 
